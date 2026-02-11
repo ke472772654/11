@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A股盘后选股系统</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                    <polyline points="16 7 22 7 22 13"></polyline>
+                </svg>
+                <span>AlphaPicker</span>
+            </div>
+            <div class="status-indicator">
+                <span class="status-dot ready"></span>
+                <span id="system-status">系统就绪</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Config Panel -->
+            <section class="config-panel">
+                <div class="panel-header">
+                    <h2>策略配置</h2>
+                </div>
+                <div class="config-grid">
+                    <div class="input-group">
+                        <label>5分钟涨幅阈值 (%)</label>
+                        <input type="number" id="min-rise" value="5.0" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label>最大市盈率 (PE)</label>
+                        <input type="number" id="max-pe" value="80.0" step="1">
+                    </div>
+                    <div class="input-group">
+                        <label>开始时间</label>
+                        <input type="time" id="start-time" value="10:40">
+                    </div>
+                    <div class="input-group">
+                        <label>结束时间</label>
+                        <input type="time" id="end-time" value="15:00">
+                    </div>
+                </div>
+                <div class="action-area">
+                    <button id="run-btn" class="primary-btn">
+                        <span class="btn-text">开始选股</span>
+                        <div class="loader"></div>
+                    </button>
+                    <div id="error-msg" class="error-toast hidden"></div>
+                </div>
+            </section>
+
+            <!-- Results Panel -->
+            <section class="results-panel">
+                <div class="panel-header">
+                    <h2>选股结果 <span id="result-count" class="count-badge">0</span></h2>
+                    <span id="file-path" class="file-path-hint"></span>
+                </div>
+                <div class="table-container">
+                    <table id="result-table">
+                        <thead>
+                            <tr>
+                                <th>代码</th>
+                                <th>名称</th>
+                                <th>行业</th>
+                                <th class="text-right">当前价格</th>
+                                <th class="text-right">当日涨幅</th>
+                                <th class="text-right">PE(TTM)</th>
+                                <th>触发原因</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Rows injected by JS -->
+                            <tr class="empty-state">
+                                <td colspan="7">暂无数据，请运行策略</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
